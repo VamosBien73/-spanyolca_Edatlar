@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Edatlar (Preposiciones) Testi | VaBien Akademi</title>
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Edatlar (Preposiciones) Testi | VaBien Akademi">
+    <meta property="og:description" content="İspanyolca A1 Seviye - A, De, En, Con, Sin Edatları Testi - 50 Soru">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="VaBien Akademi">
+
+    <!-- SEO -->
+    <meta name="description" content="VaBien Akademi - İspanyolca Edatlar (Preposiciones: A, De, En, Con, Sin) 50 Soruluk İnteraktif Test">
+    <meta name="author" content="VaBien Akademi">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Nunito:wght@400;600;700;800&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: #0a0b1a;
+            color: #e0e0e0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, #0d1b3e 0%, #1a0a2e 50%, #2d0a1e 100%);
+            padding: 20px 15px 15px;
+            text-align: center;
+            border-bottom: 3px solid rgba(255, 193, 7, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(255,193,7,0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 50%, rgba(0,200,83,0.05) 0%, transparent 50%);
+            animation: headerGlow 8s ease-in-out infinite;
+        }
+        @keyframes headerGlow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        .header-content { position: relative; z-index: 1; }
+        .brand-name {
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: #ffc107;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .test-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff 0%, #ffc107 50%, #ff6b35 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.3;
+        }
+        .test-subtitle {
+            font-size: 12px;
+            color: rgba(255,255,255,0.5);
+            margin-top: 6px;
+            letter-spacing: 1px;
+        }
+
+        /* TIMER BAR */
+        .timer-bar {
+            background: linear-gradient(90deg, #111328, #1a1a3e);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255,193,7,0.15);
+            backdrop-filter: blur(10px);
+        }
+        .timer {
+            font-family: 'Poppins', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #4fc3f7;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .timer.warning { color: #ff9800; }
+        .timer.danger { color: #f44336; animation: timerPulse 1s infinite; }
+        @keyframes timerPulse { 0%,100%{opacity:1;} 50%{opacity:0.5;} }
+        .progress-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffc107;
+        }
+
+        /* PROGRESS BAR */
+        .progress-container {
+            width: 100%;
+            height: 4px;
+            background: rgba(255,255,255,0.05);
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ffc107, #ff6b35);
+            transition: width 0.4s ease;
+            border-radius: 0 2px 2px 0;
+        }
+
+        /* QUESTIONS CONTAINER */
+        .questions-container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+
+        /* QUESTION CARD */
+        .question-card {
+            background: linear-gradient(145deg, #141628 0%, #1a1c35 100%);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            padding: 20px 18px;
+            margin-bottom: 16px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .question-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ffc107, #ff6b35);
+            opacity: 0.6;
+        }
+
+        /* Category Badge */
+        .category-badge {
+            display: inline-block;
+            padding: 3px 14px;
+            border-radius: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .cat-a { background: linear-gradient(135deg, #00c853, #00e676); color: #003d19; }
+        .cat-de { background: linear-gradient(135deg, #2979ff, #448aff); color: #001a4d; }
+        .cat-en { background: linear-gradient(135deg, #ff6d00, #ff9100); color: #3d1a00; }
+        .cat-con { background: linear-gradient(135deg, #aa00ff, #d500f9); color: #2a0040; }
+        .cat-sin { background: linear-gradient(135deg, #f44336, #ff5252); color: #3d0000; }
+        .cat-karisik { background: linear-gradient(135deg, #ffc107, #ffca28); color: #3d2e00; }
+        .cat-aktivite { background: linear-gradient(135deg, #00bcd4, #26c6da); color: #003d42; }
+
+        .question-number {
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            color: rgba(255,255,255,0.35);
+            margin-bottom: 8px;
+        }
+        .question-text {
+            font-size: 16px;
+            font-weight: 700;
+            color: #f5f5f5;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+        .question-text em {
+            color: #ffc107;
+            font-style: normal;
+            font-weight: 800;
+        }
+
+        /* OPTIONS */
+        .options-group { display: flex; flex-direction: column; gap: 8px; }
+        .option-btn {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255,255,255,0.04);
+            border: 1.5px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        .option-btn:active { transform: scale(0.98); }
+        .option-btn:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,193,7,0.3); }
+        .option-btn.disabled { pointer-events: none; }
+
+        .option-letter {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: rgba(255,255,255,0.6);
+            margin-right: 12px;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+        .option-text {
+            font-size: 15px;
+            font-weight: 600;
+            color: #ccc;
+            transition: color 0.3s ease;
+        }
+
+        /* CORRECT */
+        .option-btn.correct {
+            background: rgba(0,200,83,0.12);
+            border-color: #00c853;
+        }
+        .option-btn.correct .option-letter {
+            background: #00c853;
+            color: #fff;
+        }
+        .option-btn.correct .option-text { color: #69f0ae; }
+
+        /* WRONG */
+        .option-btn.wrong {
+            background: rgba(244,67,54,0.12);
+            border-color: #f44336;
+        }
+        .option-btn.wrong .option-letter {
+            background: #f44336;
+            color: #fff;
+        }
+        .option-btn.wrong .option-text { color: #ef9a9a; }
+
+        /* SHOW CORRECT (after wrong) */
+        .option-btn.show-correct {
+            background: rgba(0,200,83,0.08);
+            border-color: rgba(0,200,83,0.5);
+            border-style: dashed;
+        }
+        .option-btn.show-correct .option-letter {
+            background: rgba(0,200,83,0.3);
+            color: #69f0ae;
+        }
+        .option-btn.show-correct .option-text { color: #69f0ae; }
+
+        /* EXPLANATION */
+        .explanation {
+            margin-top: 12px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            line-height: 1.6;
+            display: none;
+            animation: fadeSlide 0.3s ease;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .explanation.correct-exp {
+            background: rgba(0,200,83,0.08);
+            border-left: 3px solid #00c853;
+            color: #a5d6a7;
+            display: block;
+        }
+        .explanation.wrong-exp {
+            background: rgba(244,67,54,0.08);
+            border-left: 3px solid #f44336;
+            color: #ef9a9a;
+            display: block;
+        }
+        .explanation strong { color: #ffc107; }
+
+        /* RESULTS */
+        .results-container {
+            display: none;
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 0 15px 40px;
+            text-align: center;
+        }
+        .results-card {
+            background: linear-gradient(145deg, #141628 0%, #1a1c35 100%);
+            border: 1px solid rgba(255,193,7,0.2);
+            border-radius: 20px;
+            padding: 30px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .results-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ffc107, #ff6b35, #f44336);
+        }
+        .results-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            color: #ffc107;
+            margin-bottom: 25px;
+        }
+
+        .score-circle {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .score-circle svg {
+            position: absolute;
+            top: 0; left: 0;
+            transform: rotate(-90deg);
+        }
+        .score-circle circle {
+            fill: none;
+            stroke-width: 8;
+        }
+        .score-bg { stroke: rgba(255,255,255,0.06); }
+        .score-fg { stroke-linecap: round; transition: stroke-dashoffset 1.5s ease; }
+        .score-value {
+            font-family: 'Poppins', sans-serif;
+            font-size: 40px;
+            font-weight: 900;
+            position: relative;
+            z-index: 1;
+        }
+        .score-value span { font-size: 18px; font-weight: 600; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .stat-item {
+            background: rgba(255,255,255,0.04);
+            border-radius: 12px;
+            padding: 15px 10px;
+        }
+        .stat-number {
+            font-family: 'Poppins', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: rgba(255,255,255,0.4);
+            margin-top: 4px;
+        }
+        .stat-correct .stat-number { color: #00c853; }
+        .stat-wrong .stat-number { color: #f44336; }
+        .stat-empty .stat-number { color: #ff9800; }
+
+        .restart-btn {
+            margin-top: 25px;
+            padding: 14px 40px;
+            background: linear-gradient(135deg, #ffc107, #ff9800);
+            color: #1a1a1a;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .restart-btn:active { transform: scale(0.96); }
+
+        .finish-btn-container {
+            text-align: center;
+            padding: 20px 15px 40px;
+        }
+        .finish-btn {
+            padding: 14px 50px;
+            background: linear-gradient(135deg, #f44336, #e91e63);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .finish-btn:active { transform: scale(0.96); }
+
+        /* Category breakdown */
+        .category-breakdown {
+            margin-top: 25px;
+            text-align: left;
+        }
+        .category-breakdown h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            color: #ffc107;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .cat-row {
+            display: flex;
+            align-items: center;
+            padding: 8px 12px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 8px;
+            margin-bottom: 6px;
+        }
+        .cat-row-name {
+            font-weight: 700;
+            font-size: 13px;
+            width: 80px;
+            flex-shrink: 0;
+        }
+        .cat-row-bar {
+            flex: 1;
+            height: 8px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 4px;
+            margin: 0 10px;
+            overflow: hidden;
+        }
+        .cat-row-bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+        .cat-row-score {
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            width: 60px;
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 400px) {
+            .test-title { font-size: 17px; }
+            .question-text { font-size: 15px; }
+            .option-text { font-size: 14px; }
+            .stats-grid { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+            .stat-number { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <body> <center>
+        <img src="logo/VaBien_Akademi_logo-01 2.jpg" alt="" 
+        width="250" height="200">
+    </body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="header-content">
+        <div class="brand-name">VaBien Akademi</div>
+        <div class="test-title">Edatlar (Preposiciones)<br>A · De · En · Con · Sin</div>
+        <div class="test-subtitle">Edatlar · Aktiviteler · Kültür Kelime Bilgisi · Karışık Kullanım</div>
+    </div>
+</div>
+
+<!-- TIMER -->
+<div class="timer-bar" id="timerBar">
+    <div class="timer" id="timer">⏱ 45:00</div>
+    <div class="progress-text" id="progressText">0 / 50</div>
+</div>
+<div class="progress-container">
+    <div class="progress-fill" id="progressFill" style="width:0%"></div>
+</div>
+
+<!-- QUESTIONS -->
+<div class="questions-container" id="questionsContainer"></div>
+
+<!-- FINISH BUTTON -->
+<div class="finish-btn-container" id="finishBtnContainer">
+    <button class="finish-btn" onclick="finishTest()">Testi Bitir</button>
+</div>
+
+<!-- RESULTS -->
+<div class="results-container" id="resultsContainer"></div>
+
+<script>
+// ==================== QUESTIONS DATA ====================
+const questions = [
+    {
+        id: 1, category: "Con Edatı", catClass: "cat-con",
+        question: "\"Hoy nosotros vamos al cine ___ una amiga.\" — Hangi edat gelir?",
+        options: ["a", "con", "de", "sin"],
+        correct: 1,
+        explanation: "<strong>'Con'</strong> = ile, birlikte. 'Con una amiga' = bir arkadaşla. 'Vamos al cine con una amiga' = Bir arkadaşla sinemaya gidiyoruz."
+    },
+    {
+        id: 2, category: "De Edatı", catClass: "cat-de",
+        question: "\"La sopa ___ lentejas\" — Boşluğa ne gelir?",
+        options: ["de", "con", "a", "en"],
+        correct: 0,
+        explanation: "<strong>'De'</strong> → Bir şeyin ne içerdiğini bildirir (hazırlanış esnasında karışım oluşturur). 'La sopa de lentejas' = mercimek çorbası."
+    },
+    {
+        id: 3, category: "A Edatı", catClass: "cat-a",
+        question: "\"Yo quiero ir ___ España.\" cümlesinde boşluğa ne gelir?",
+        options: ["a", "de", "en", "con"],
+        correct: 0,
+        explanation: "<strong>'A'</strong> edatı yönelme bildirir. 'Ir a + yer' = bir yere gitmek. 'Quiero ir a España' = İspanya'ya gitmek istiyorum."
+    },
+    {
+        id: 4, category: "Aktiviteler", catClass: "cat-aktivite",
+        question: "\"Ir ___ un concierto\" — Hangi edat kullanılır?",
+        options: ["en", "a", "de", "con"],
+        correct: 1,
+        explanation: "<strong>'Ir a'</strong> = bir yere gitmek. 'Ir a un concierto' = bir konsere gitmek. Yönelme bildiren 'a' edatı kullanılır."
+    },
+    {
+        id: 5, category: "En Edatı", catClass: "cat-en",
+        question: "\"Estambul está ___ Turquía.\" — Hangi edat gelir?",
+        options: ["a", "en", "de", "con"],
+        correct: 1,
+        explanation: "<strong>'En'</strong> → Konum bildirir. 'Estambul está en Turquía' = İstanbul Türkiye'dedir."
+    },
+    {
+        id: 6, category: "Sin Edatı", catClass: "cat-sin",
+        question: "\"Café ___ leche\" — Sütsüz kahve için hangi edat kullanılır?",
+        options: ["con", "de", "en", "sin"],
+        correct: 3,
+        explanation: "<strong>'Sin'</strong> = -siz, without. 'Café sin leche' = sütsüz kahve."
+    },
+    {
+        id: 7, category: "A Edatı", catClass: "cat-a",
+        question: "\"Yo compro esta camisa ___ doscientas liras.\" — Hangi edat gelir?",
+        options: ["de", "a", "por", "en"],
+        correct: 1,
+        explanation: "<strong>'A'</strong> edatı fiyat bildirir. 'Compro a doscientas liras' = 200 liraya alıyorum."
+    },
+    {
+        id: 8, category: "De Edatı", catClass: "cat-de",
+        question: "\"La chaqueta ___ cuero\" — Boşluğa hangi edat gelir?",
+        options: ["a", "con", "en", "de"],
+        correct: 3,
+        explanation: "<strong>'De'</strong> → Hammadde bildirir. 'La chaqueta de cuero' = deri ceket. Ceketin malzemesini gösterir."
+    },
+    {
+        id: 9, category: "Karışık", catClass: "cat-karisik",
+        question: "\"Yo compro un regalo ___ mi hermana.\" — Hangi edat ve neden?",
+        options: ["de → sahiplik", "con → birliktelik", "a → eylem kişiye yönelik", "en → konum"],
+        correct: 2,
+        explanation: "<strong>'A'</strong> → Eylem bir kişiye yöneldiğinde 'a' kullanılır. 'Compro un regalo a mi hermana' = Kardeşime hediye alıyorum."
+    },
+    {
+        id: 10, category: "En Edatı", catClass: "cat-en",
+        question: "\"Nosotros vivimos ___ Turquía.\" — Boşluğa ne gelir?",
+        options: ["en", "a", "de", "al"],
+        correct: 0,
+        explanation: "<strong>'En'</strong> → Konum/yaşama yeri. 'Vivimos en Turquía' = Türkiye'de yaşıyoruz."
+    },
+    {
+        id: 11, category: "Aktiviteler", catClass: "cat-aktivite",
+        question: "\"Salir ___ noche\" — Hangi edat gelir?",
+        options: ["a", "en", "con", "de"],
+        correct: 3,
+        explanation: "<strong>'Salir de'</strong> → 'Salir de noche' = gece dışarı çıkmak. 'De' zamanı belirtir."
+    },
+    {
+        id: 12, category: "A Edatı", catClass: "cat-a",
+        question: "\"Yo empiezo ___ trabajar ___ las once.\" — Boşluklara sırasıyla ne gelir?",
+        options: ["de / en", "en / a", "a / a", "a / en"],
+        correct: 2,
+        explanation: "<strong>'Empezar a + fiil'</strong> = bir şey yapmaya başlamak. Saat için de 'a' kullanılır. 'Empiezo a trabajar a las once' = Saat 11'de çalışmaya başlıyorum."
+    },
+    {
+        id: 13, category: "Con Edatı", catClass: "cat-con",
+        question: "\"Sütlü kahve\" İspanyolcada hangi edatla ifade edilir?",
+        options: ["de", "sin", "en", "con"],
+        correct: 3,
+        explanation: "<strong>'Con'</strong> → Servis ediliş şekli. 'Café con leche' = sütlü kahve. Süt kahveyle birlikte servis edilir."
+    },
+    {
+        id: 14, category: "De Edatı", catClass: "cat-de",
+        question: "\"La casa ___ papel\" ne demektir?",
+        options: ["Kağıt ev", "Kağıtlı ev", "Darphane", "Evin kağıdı"],
+        correct: 2,
+        explanation: "<strong>'La casa de papel'</strong> = Darphane (doğrudan çevirisi 'kağıt ev'). Aynı zamanda ünlü İspanyol dizisinin adıdır."
+    },
+    {
+        id: 15, category: "A Edatı", catClass: "cat-a",
+        question: "\"Yo voy al trabajo ___ pie.\" — Boşluğa ne gelir?",
+        options: ["a", "de", "en", "con"],
+        correct: 0,
+        explanation: "<strong>'A pie'</strong> = yürüyerek/yaya. 'Voy al trabajo a pie' = İşe yürüyerek gidiyorum."
+    },
+    {
+        id: 16, category: "Sin Edatı", catClass: "cat-sin",
+        question: "\"No puedo vivir sin ti.\" — Bu cümle ne anlama gelir?",
+        options: ["Sensiz yaşayamam", "Seninle yaşayamam", "Sana yaşayamam", "Sende yaşayamam"],
+        correct: 0,
+        explanation: "<strong>'Sin'</strong> = -siz/without. 'No puedo vivir sin ti' = Sensiz yaşayamam."
+    },
+    {
+        id: 17, category: "En Edatı", catClass: "cat-en",
+        question: "\"Yo voy al trabajo ___ metro.\" — Hangi edat gelir?",
+        options: ["en", "a", "de", "con"],
+        correct: 0,
+        explanation: "<strong>'En'</strong> → Ulaşım araçlarını bildirirken kullanılır. 'En metro' = metroyla. 'Voy en metro' = Metroyla gidiyorum."
+    },
+    {
+        id: 18, category: "De Edatı", catClass: "cat-de",
+        question: "\"El libro ___ profesor\" — Boşluğa ne gelir?",
+        options: ["al", "en el", "del", "con el"],
+        correct: 2,
+        explanation: "<strong>'De + el = del'</strong> → 'De' edatı sahiplik bildirir. 'El libro del profesor' = Öğretmenin kitabı."
+    },
+    {
+        id: 19, category: "Aktiviteler", catClass: "cat-aktivite",
+        question: "\"Salir ___ amigos\" — Hangi edat gelir?",
+        options: ["con", "a", "de", "en"],
+        correct: 0,
+        explanation: "<strong>'Salir con'</strong> = birlikte çıkmak. 'Salir con amigos' = arkadaşlarla çıkmak. 'Con' birliktelik bildirir."
+    },
+    {
+        id: 20, category: "A Edatı", catClass: "cat-a",
+        question: "\"Pollo ___ la plancha\" ne demektir?",
+        options: ["Haşlanmış tavuk", "Fırında tavuk", "Izgara tavuk", "Buharda tavuk"],
+        correct: 2,
+        explanation: "<strong>'A la plancha'</strong> = ızgara/mangalda. 'Pollo a la plancha' = Izgara tavuk. 'A' edatı yemeğin hazırlanış şeklini bildirir."
+    },
+    {
+        id: 21, category: "En Edatı", catClass: "cat-en",
+        question: "\"Ella está ___ la residencia de la universidad.\" — Boşluğa ne gelir?",
+        options: ["a", "de", "al", "en"],
+        correct: 3,
+        explanation: "<strong>'En'</strong> → Bir yerde bulunma. 'Está en la residencia' = Yurtta. 'En' edatı konum ve bulunma bildirir."
+    },
+    {
+        id: 22, category: "Sin Edatı", catClass: "cat-sin",
+        question: "\"El té ___ azúcar\" — Şekersiz çay için hangi edat gelir?",
+        options: ["con", "sin", "de", "a"],
+        correct: 1,
+        explanation: "<strong>'Sin'</strong> = -siz. 'El té sin azúcar' = şekersiz çay. 'Sin' yokluk/eksiklik bildirir."
+    },
+    {
+        id: 23, category: "Karışık", catClass: "cat-karisik",
+        question: "\"Yo voy ___ trabajo ___ metro.\" — Boşluklara sırasıyla ne gelir?",
+        options: ["en el / a", "del / con", "al / a", "al / en"],
+        correct: 3,
+        explanation: "<strong>'Al' (a+el) + 'en'</strong> → 'Al trabajo' = işe (yönelme, a edatı). 'En metro' = metroyla (ulaşım aracı, en edatı)."
+    },
+    {
+        id: 24, category: "De Edatı", catClass: "cat-de",
+        question: "\"¿___ dónde eres?\" — \"Soy ___ Turquía.\" Boşluklara ne gelir?",
+        options: ["En / en", "De / de", "A / a", "Por / por"],
+        correct: 1,
+        explanation: "<strong>'De'</strong> → Milliyet/uyruk bildirmek için 'de' kullanılır. '¿De dónde eres?' = Nerelisin? 'Soy de Turquía' = Türkiye'denim."
+    },
+    {
+        id: 25, category: "Con Edatı", catClass: "cat-con",
+        question: "\"Pollo con patatas fritas\" ne demektir?",
+        options: ["Patatesli tavuk", "Tavuklu patates", "Tavuk ve patates ayrı ayrı", "Patates kızartması"],
+        correct: 0,
+        explanation: "<strong>'Con'</strong> → Yemeklerin servis ediliş şekli. 'Pollo con patatas fritas' = patatesli tavuk (birlikte servis edilir)."
+    },
+    {
+        id: 26, category: "A Edatı", catClass: "cat-a",
+        question: "\"Yo llamo ___ mi madre todos los días.\" — Neden 'a' kullanılır?",
+        options: ["Saat bildirdiği için", "Yönelme bildirdiği için", "Fiyat bildirdiği için", "Eylem bir kişiye yöneldiği için"],
+        correct: 3,
+        explanation: "<strong>Kişisel 'A'</strong> → Eylem bir kişiye yöneldiğinde 'a' kullanılır. 'Llamar a alguien' = birini aramak. 'Llamo a mi madre' = Annemi arıyorum."
+    },
+    {
+        id: 27, category: "En Edatı", catClass: "cat-en",
+        question: "Aşağıdaki ulaşım araçlarından hangisi 'en' edatıyla KULLANILMAZ?",
+        options: ["en coche", "a pie", "en avión", "en taxi"],
+        correct: 1,
+        explanation: "<strong>'A pie'</strong> = yürüyerek → Yaya gitmek için 'a' kullanılır. Diğer ulaşım araçları (coche, avión, taxi, metro, tren, moto, bici) 'en' ile kullanılır."
+    },
+    {
+        id: 28, category: "Karışık", catClass: "cat-karisik",
+        question: "Aşağıdakilerden hangisi YANLIŞ eşleştirilmiştir?",
+        options: ["con pie = yürüyerek", "a la plancha = ızgarada", "de madera = ahşap", "en coche = arabayla"],
+        correct: 0,
+        explanation: "<strong>'Con pie' yanlış!</strong> Doğrusu 'a pie' = yürüyerek. 'Con' birliktelik bildirir, yaya gitme için 'a' kullanılır."
+    },
+    {
+        id: 29, category: "De Edatı", catClass: "cat-de",
+        question: "\"El sofá ___ tela\" — 'de' burada neyi ifade eder?",
+        options: ["Hammadde", "Konum", "Sahiplik", "Zaman"],
+        correct: 0,
+        explanation: "<strong>'De'</strong> → Hammadde bildirir. 'El sofá de tela' = kumaş kanepe. Kanepenin malzemesini gösterir."
+    },
+    {
+        id: 30, category: "A Edatı", catClass: "cat-a",
+        question: "\"Yo quiero aprender ___ bailar.\" — Hangi edat gelir?",
+        options: ["a", "en", "de", "con"],
+        correct: 0,
+        explanation: "<strong>'Aprender a + fiil'</strong> = bir şey yapmayı öğrenmek. 'Quiero aprender a bailar' = Dans etmeyi öğrenmek istiyorum."
+    },
+    {
+        id: 31, category: "En Edatı", catClass: "cat-en",
+        question: "\"Yo estoy ___ casa.\" — Hangi edat gelir?",
+        options: ["a", "de", "en", "sin"],
+        correct: 2,
+        explanation: "<strong>'En'</strong> → Bir yerde bulunmayı bildirir. 'Estoy en casa' = Evdeyim."
+    },
+    {
+        id: 32, category: "Aktiviteler", catClass: "cat-aktivite",
+        question: "\"Jugar ___ videojuegos\" — Hangi edat gelir?",
+        options: ["de", "en", "con", "a"],
+        correct: 3,
+        explanation: "<strong>'Jugar a'</strong> = bir oyun/spor oynamak. 'Jugar a videojuegos' = video oyunları oynamak. Not: a + el = al → 'Jugar al fútbol'."
+    },
+    {
+        id: 33, category: "De Edatı", catClass: "cat-de",
+        question: "\"La mesa ___ madera\" — Boşluğa ne gelir?",
+        options: ["en", "de", "a", "con"],
+        correct: 1,
+        explanation: "<strong>'De'</strong> edatı hammadde bildirir. 'La mesa de madera' = ahşap masa (ahşaptan yapılmış masa)."
+    },
+    {
+        id: 34, category: "Con Edatı", catClass: "cat-con",
+        question: "\"Agua con gas\" ne demektir?",
+        options: ["Doğal su", "Sıcak su", "Soda (gazlı su)", "Mineralli su"],
+        correct: 2,
+        explanation: "<strong>'Agua con gas'</strong> = gazlı su/soda. 'Con' = birlikte/ile → gazlı (gaz ile birlikte)."
+    },
+    {
+        id: 35, category: "A Edatı", catClass: "cat-a",
+        question: "\"Yo conozco ___ Ecem, Simla, Zeynep y Damla.\" — Boşluğa ne gelir?",
+        options: ["de", "con", "en", "a"],
+        correct: 3,
+        explanation: "<strong>Kişisel 'A'</strong> → 'Conocer a alguien' = birini tanımak. Eylem kişilere yöneldiği için 'a' kullanılır."
+    },
+    {
+        id: 36, category: "De Edatı", catClass: "cat-de",
+        question: "\"El pájaro ___ Damla\" — Hangi edat gelir ve neden?",
+        options: ["a → yönelme bildirir", "de → sahiplik bildirir", "en → konum bildirir", "con → birliktelik bildirir"],
+        correct: 1,
+        explanation: "<strong>'De'</strong> → Sahiplik bildirir. 'El pájaro de Damla' = Damla'nın kuşu."
+    },
+    {
+        id: 37, category: "En Edatı", catClass: "cat-en",
+        question: "\"¿En qué vas al trabajo?\" — Bu soru ne soruyor?",
+        options: ["Saat kaçta işe gidiyorsun?", "Kiminle işe gidiyorsun?", "Neyle/hangi araçla işe gidiyorsun?", "Nereden işe gidiyorsun?"],
+        correct: 2,
+        explanation: "<strong>'¿En qué vas...?'</strong> = Neyle/hangi araçla gidiyorsun? 'En' edatı ulaşım aracını sorar."
+    },
+    {
+        id: 38, category: "Karışık", catClass: "cat-karisik",
+        question: "\"No sé vivir ___ ti.\" — Hangi edat gelir?",
+        options: ["con", "a", "de", "sin"],
+        correct: 3,
+        explanation: "<strong>'Sin'</strong> = -siz. 'No sé vivir sin ti' = Sensiz yaşamayı bilmiyorum."
+    },
+    {
+        id: 39, category: "A Edatı", catClass: "cat-a",
+        question: "\"Fırında\" anlamına gelen ifadede hangi kullanım doğrudur?",
+        options: ["del horno", "a horno", "al horno", "de horno"],
+        correct: 2,
+        explanation: "<strong>'Al horno'</strong> = fırında. 'A' edatı + 'el' = 'al'. Yemeğin hazırlanış şeklini bildirir. 'Al vapor' = buharda, 'A la plancha' = ızgarada."
+    },
+    {
+        id: 40, category: "Con Edatı", catClass: "cat-con",
+        question: "'Con' edatının iki temel kullanım alanı hangileridir?",
+        options: ["Birliktelik ve yemek servisi", "Sahiplik ve hammadde", "Yönelme ve saat", "Konum ve ulaşım"],
+        correct: 0,
+        explanation: "<strong>'Con'</strong> → 1) Birliktelik: 'voy con mi amigo' = arkadaşımla gidiyorum. 2) Yemek servisi: 'pollo con patatas' = patatesli tavuk."
+    },
+    {
+        id: 41, category: "De Edatı", catClass: "cat-de",
+        question: "Aşağıdakilerden hangisinde 'de' edatı <em>sahiplik</em> bildirir?",
+        options: ["La sopa de lentejas", "La mesa de madera", "Soy de Turquía", "El libro del profesor"],
+        correct: 3,
+        explanation: "<strong>'El libro del profesor'</strong> = Öğretmenin kitabı → Sahiplik. Diğerleri: sopa de lentejas = içerik, soy de = uyruk, mesa de madera = hammadde."
+    },
+    {
+        id: 42, category: "A Edatı", catClass: "cat-a",
+        question: "\"Nosotros vamos ___ trabajo.\" cümlesinde boşluğa hangi edat gelir?",
+        options: ["de", "en", "a", "con"],
+        correct: 2,
+        explanation: "<strong>'A'</strong> edatı yönelme bildirir. 'A + el = al' → 'Vamos al trabajo' = İşe gidiyoruz."
+    },
+    {
+        id: 43, category: "Aktiviteler", catClass: "cat-aktivite",
+        question: "\"Hablar ___ nativos\" — Hangi edat gelir?",
+        options: ["a", "con", "de", "en"],
+        correct: 1,
+        explanation: "<strong>'Hablar con'</strong> = biriyle konuşmak. 'Hablar con nativos' = yerlilerle konuşmak. 'Con' birliktelik bildirir."
+    },
+    {
+        id: 44, category: "En Edatı", catClass: "cat-en",
+        question: "Aşağıdakilerden hangisinde 'en' edatı doğru kullanılmıştır?",
+        options: ["Yo voy en España", "Yo llamo en mi madre", "Yo como en pie", "Yo estoy en la escuela"],
+        correct: 3,
+        explanation: "<strong>'Estoy en la escuela'</strong> = Okuldayım → Bulunma. Yönelme için 'a' (voy a España), kişisel 'a' (llamo a mi madre), yaya için 'a pie' kullanılır."
+    },
+    {
+        id: 45, category: "De Edatı", catClass: "cat-de",
+        question: "\"Un helado de chocolate\" ifadesinde 'de' edatının işlevi nedir?",
+        options: ["Sahiplik bildirir", "Konum bildirir", "İçerik bildirir", "Hammadde bildirir"],
+        correct: 2,
+        explanation: "<strong>'De'</strong> → İçerik bildirir. 'Un helado de chocolate' = çikolatalı dondurma. Dondurmanın içeriğini/çeşnisini gösterir."
+    },
+    {
+        id: 46, category: "Sin Edatı", catClass: "cat-sin",
+        question: "\"Sin palabras\" ne demektir?",
+        options: ["Kelimelerle", "Kelimeler hakkında", "Kelimesiz / sözsüz", "Kelimelerden"],
+        correct: 2,
+        explanation: "<strong>'Sin palabras'</strong> = sözsüz/kelimesiz. 'Sin' = -siz/without. Şaşkınlık ifade etmek için de kullanılır."
+    },
+    {
+        id: 47, category: "En Edatı", catClass: "cat-en",
+        question: "\"Yo voy a la escuela ___ tren.\" — Hangi edat gelir?",
+        options: ["a", "con", "en", "de"],
+        correct: 2,
+        explanation: "<strong>'En tren'</strong> = trenle. Ulaşım araçlarıyla 'en' kullanılır. 'Voy a la escuela en tren' = Okula trenle gidiyorum."
+    },
+    {
+        id: 48, category: "A Edatı", catClass: "cat-a",
+        question: "\"Nosotros tenemos clase ___ las diecinueve.\" — Hangi edat gelir?",
+        options: ["en", "a", "de", "por"],
+        correct: 1,
+        explanation: "<strong>'A'</strong> edatı saat bildirirken kullanılır. 'A las diecinueve' = saat 19:00'da. 'Tenemos clase a las diecinueve' = Saat 19:00'da dersimiz var."
+    },
+    {
+        id: 49, category: "Karışık", catClass: "cat-karisik",
+        question: "\"Ir ___ compras\" — Boşluğa hangi edat gelir?",
+        options: ["a", "de", "en", "con"],
+        correct: 1,
+        explanation: "<strong>'Ir de compras'</strong> = alışverişe gitmek. Bu sabit bir ifadedir: 'de' kullanılır. 'Ir de excursión' = geziye gitmek."
+    },
+    {
+        id: 50, category: "A Edatı", catClass: "cat-a",
+        question: "\"¿___ qué hora vas al trabajo?\" — Boşluğa ne gelir?",
+        options: ["De", "A", "En", "Por"],
+        correct: 1,
+        explanation: "<strong>'¿A qué hora...?'</strong> = Saat kaçta...? Saat sorulurken 'a' edatı kullanılır."
+    }
+];
+
+// ==================== GAME STATE ====================
+let answered = 0;
+let correctCount = 0;
+let wrongCount = 0;
+let timerSeconds = 45 * 60;
+let timerInterval = null;
+let answeredQuestions = new Set();
+let categoryStats = {};
+
+// ==================== INIT ====================
+function init() {
+    const container = document.getElementById('questionsContainer');
+    container.innerHTML = '';
+
+    questions.forEach((q, idx) => {
+        // Track categories
+        if (!categoryStats[q.category]) {
+            categoryStats[q.category] = { total: 0, correct: 0, catClass: q.catClass };
+        }
+        categoryStats[q.category].total++;
+
+        const letters = ['A', 'B', 'C', 'D'];
+        let optionsHTML = '';
+        q.options.forEach((opt, i) => {
+            optionsHTML += `
+                <div class="option-btn" id="q${idx}_opt${i}" onclick="selectOption(${idx}, ${i}, ${q.correct})">
+                    <div class="option-letter">${letters[i]}</div>
+                    <div class="option-text">${opt}</div>
+                </div>`;
+        });
+
+        container.innerHTML += `
+            <div class="question-card" id="qcard_${idx}">
+                <div class="question-number">Soru ${q.id} / 50</div>
+                <div class="question-text">${q.question}</div>
+                <div class="options-group" id="opts_${idx}">
+                    ${optionsHTML}
+                </div>
+                <div class="explanation" id="exp_${idx}">${q.explanation}</div>
+            </div>`;
+    });
+
+    startTimer();
+}
+
+// ==================== SELECT OPTION ====================
+function selectOption(qIdx, selectedIdx, correctIdx) {
+    if (answeredQuestions.has(qIdx)) return;
+    answeredQuestions.add(qIdx);
+
+    const q = questions[qIdx];
+    const opts = document.querySelectorAll(`#opts_${qIdx} .option-btn`);
+    const expEl = document.getElementById(`exp_${qIdx}`);
+
+    // Disable all
+    opts.forEach(o => o.classList.add('disabled'));
+
+    if (selectedIdx === correctIdx) {
+        opts[selectedIdx].classList.add('correct');
+        expEl.classList.add('correct-exp');
+        correctCount++;
+        // Update category stats
+        const cat = q.category;
+        categoryStats[cat].correct++;
+    } else {
+        opts[selectedIdx].classList.add('wrong');
+        opts[correctIdx].classList.add('show-correct');
+        expEl.classList.add('wrong-exp');
+        wrongCount++;
+    }
+
+    answered++;
+    updateProgress();
+}
+
+// ==================== PROGRESS ====================
+function updateProgress() {
+    document.getElementById('progressText').textContent = `${answered} / 50`;
+    document.getElementById('progressFill').style.width = `${(answered / 50) * 100}%`;
+}
+
+// ==================== TIMER ====================
+function startTimer() {
+    timerInterval = setInterval(() => {
+        timerSeconds--;
+        if (timerSeconds <= 0) {
+            clearInterval(timerInterval);
+            finishTest();
+            return;
+        }
+        const m = Math.floor(timerSeconds / 60);
+        const s = timerSeconds % 60;
+        const el = document.getElementById('timer');
+        el.textContent = `⏱ ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+
+        if (timerSeconds <= 120) el.className = 'timer danger';
+        else if (timerSeconds <= 300) el.className = 'timer warning';
+    }, 1000);
+}
+
+// ==================== FINISH ====================
+function finishTest() {
+    clearInterval(timerInterval);
+    document.getElementById('questionsContainer').style.display = 'none';
+    document.getElementById('finishBtnContainer').style.display = 'none';
+    document.getElementById('timerBar').style.display = 'none';
+    document.querySelector('.progress-container').style.display = 'none';
+
+    const empty = 50 - answered;
+    const pct = Math.round((correctCount / 50) * 100);
+
+    let scoreColor;
+    if (pct >= 80) scoreColor = '#00c853';
+    else if (pct >= 60) scoreColor = '#ff9800';
+    else scoreColor = '#f44336';
+
+    const circumference = 2 * Math.PI * 70;
+    const offset = circumference - (pct / 100) * circumference;
+
+    // Category breakdown
+    let catHTML = '';
+    for (const [name, data] of Object.entries(categoryStats)) {
+        const catPct = data.total > 0 ? Math.round((data.correct / data.total) * 100) : 0;
+        let barColor;
+        if (catPct >= 80) barColor = '#00c853';
+        else if (catPct >= 60) barColor = '#ff9800';
+        else barColor = '#f44336';
+
+        catHTML += `
+            <div class="cat-row">
+                <div class="cat-row-name">${name}</div>
+                <div class="cat-row-bar">
+                    <div class="cat-row-bar-fill" style="width:${catPct}%; background:${barColor};"></div>
+                </div>
+                <div class="cat-row-score" style="color:${barColor}">${data.correct}/${data.total}</div>
+            </div>`;
+    }
+
+    let emoji, message;
+    if (pct >= 90) { emoji = '🏆'; message = '¡Excelente! Muhteşem bir sonuç!'; }
+    else if (pct >= 80) { emoji = '🌟'; message = '¡Muy bien! Çok iyi gidiyorsun!'; }
+    else if (pct >= 60) { emoji = '💪'; message = '¡Bien! Biraz daha pratik yapmalısın.'; }
+    else if (pct >= 40) { emoji = '📚'; message = 'Edatları tekrar gözden geçirmelisin.'; }
+    else { emoji = '🔄'; message = 'Notlarını tekrar çalışıp yeniden dene!'; }
+
+    const rc = document.getElementById('resultsContainer');
+    rc.style.display = 'block';
+    rc.innerHTML = `
+        <div class="results-card">
+            <div class="results-title">${emoji} Test Sonucu</div>
+            <div class="score-circle">
+                <svg width="160" height="160">
+                    <circle class="score-bg" cx="80" cy="80" r="70"/>
+                    <circle class="score-fg" cx="80" cy="80" r="70"
+                        stroke="${scoreColor}"
+                        stroke-dasharray="${circumference}"
+                        stroke-dashoffset="${circumference}"
+                        id="scoreArc"/>
+                </svg>
+                <div class="score-value" style="color:${scoreColor}">%${pct}</div>
+            </div>
+            <p style="color:rgba(255,255,255,0.6); margin-bottom:20px; font-size:15px;">${message}</p>
+            <div class="stats-grid">
+                <div class="stat-item stat-correct">
+                    <div class="stat-number">${correctCount}</div>
+                    <div class="stat-label">Doğru</div>
+                </div>
+                <div class="stat-item stat-wrong">
+                    <div class="stat-number">${wrongCount}</div>
+                    <div class="stat-label">Yanlış</div>
+                </div>
+                <div class="stat-item stat-empty">
+                    <div class="stat-number">${empty}</div>
+                    <div class="stat-label">Boş</div>
+                </div>
+            </div>
+            <div class="category-breakdown">
+                <h3>Kategori Bazında Sonuçlar</h3>
+                ${catHTML}
+            </div>
+            <button class="restart-btn" onclick="location.reload()">Testi Tekrarla</button>
+        </div>`;
+
+    // Animate arc
+    setTimeout(() => {
+        document.getElementById('scoreArc').style.strokeDashoffset = offset;
+    }, 100);
+
+    rc.scrollIntoView({ behavior: 'smooth' });
+}
+
+// ==================== START ====================
+init();
+</script>
+
+</body>
+</html>
